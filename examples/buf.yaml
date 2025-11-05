@@ -1,0 +1,13 @@
+# Example buf.yaml configuration
+# Place this in your project root to enable buf features
+version: v2
+modules:
+  - path: proto
+lint:
+  use:
+    - STANDARD
+  except:
+    - PACKAGE_VERSION_SUFFIX
+breaking:
+  use:
+    - FILE

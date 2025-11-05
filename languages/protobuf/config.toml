@@ -1,0 +1,13 @@
+name = "Protocol Buffers"
+grammar = "protobuf"
+path_suffixes = ["proto"]
+line_comments = ["// "]
+block_comment = ["/*", "*/"]
+tab_size = 2
+hard_tabs = false
+brackets = [
+  { start = "{", end = "}", close = true, newline = true },
+  { start = "[", end = "]", close = true, newline = true },
+  { start = "(", end = ")", close = true, newline = true },
+  { start = "<", end = ">", close = true, newline = true },
+]

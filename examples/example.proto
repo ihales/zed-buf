@@ -1,0 +1,129 @@
+edition = "2023";
+
+package example.v1;
+
+// PersonService provides operations for managing person data
+service PersonService {
+  // GetPerson retrieves a single person by ID
+  rpc GetPerson(GetPersonRequest) returns (Person);
+
+  // ListPersons retrieves a list of persons with optional filtering
+  rpc ListPersons(ListPersonsRequest) returns (ListPersonsResponse);
+
+  // CreatePerson creates a new person record
+  rpc CreatePerson(CreatePersonRequest) returns (Person);
+
+  // UpdatePerson updates an existing person record
+  rpc UpdatePerson(UpdatePersonRequest) returns (Person);
+
+  // DeletePerson removes a person record
+  rpc DeletePerson(DeletePersonRequest) returns (DeletePersonResponse);
+}
+
+// Person represents a person entity
+message Person {
+  // Unique identifier for the person
+  string id = 1;
+
+  // Full name of the person
+  string name = 2;
+
+  // Age in years
+  int32 age = 3;
+
+  // List of email addresses
+  repeated string emails = 4;
+
+  // Physical address
+  Address address = 5;
+
+  // Person's contact preferences
+  ContactPreferences preferences = 6;
+
+  // Metadata about the person record
+  Metadata metadata = 7;
+}
+
+// Address represents a physical address
+message Address {
+  string street = 1;
+  string city = 2;
+  string state = 3;
+  string postal_code = 4;
+  string country = 5;
+}
+
+// ContactPreferences defines how a person prefers to be contacted
+message ContactPreferences {
+  bool email_notifications = 1;
+  bool sms_notifications = 2;
+  PreferredContactMethod preferred_method = 3;
+}
+
+// PreferredContactMethod defines the preferred way to contact someone
+enum PreferredContactMethod {
+  PREFERRED_CONTACT_METHOD_UNSPECIFIED = 0;
+  PREFERRED_CONTACT_METHOD_EMAIL = 1;
+  PREFERRED_CONTACT_METHOD_PHONE = 2;
+  PREFERRED_CONTACT_METHOD_SMS = 3;
+}
+
+// Metadata contains record metadata
+message Metadata {
+  // Timestamp when the record was created (Unix timestamp)
+  int64 created_at = 1;
+
+  // Timestamp when the record was last updated (Unix timestamp)
+  int64 updated_at = 2;
+
+  // Version number for optimistic locking
+  int32 version = 3;
+}
+
+// GetPersonRequest is the request for GetPerson
+message GetPersonRequest {
+  string id = 1;
+}
+
+// ListPersonsRequest is the request for ListPersons
+message ListPersonsRequest {
+  // Maximum number of results to return
+  int32 page_size = 1;
+
+  // Token for pagination
+  string page_token = 2;
+
+  // Optional filter expression
+  string filter = 3;
+}
+
+// ListPersonsResponse is the response for ListPersons
+message ListPersonsResponse {
+  repeated Person persons = 1;
+  string next_page_token = 2;
+  int32 total_count = 3;
+}
+
+// CreatePersonRequest is the request for CreatePerson
+message CreatePersonRequest {
+  Person person = 1;
+}
+
+// UpdatePersonRequest is the request for UpdatePerson
+message UpdatePersonRequest {
+  Person person = 1;
+
+  // Field mask indicating which fields to update
+  // Uses google.protobuf.FieldMask in production
+  repeated string update_mask = 2;
+}
+
+// DeletePersonRequest is the request for DeletePerson
+message DeletePersonRequest {
+  string id = 1;
+}
+
+// DeletePersonResponse is the response for DeletePerson
+message DeletePersonResponse {
+  bool success = 1;
+}
