@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "name": "buf-proto",
+  "display_name": "Buf Protocol Buffers",
+  "description": "Protocol Buffers language support powered by Buf's LSP and a Tree-sitter grammar with edition keywords.",
+  "version": "0.1.0",
+  "publisher": "buf",
+  "repository": "https://github.com/bufbuild/zed-buf",
+  "homepage": "https://buf.build",
+  "languages": [
+    {
+      "name": "Protocol Buffers (Buf)",
+      "scope": "source.proto",
+      "file_types": [
+        "proto"
+      ],
+      "shebangs": [],
+      "injection_regex": "^proto$",
+      "autodetect": true,
+      "comment_token": "//",
+      "folding": {
+        "offside": false
+      },
+      "grammar": "tree-sitter-proto",
+      "indent": {
+        "tab_width": 2,
+        "unit": "  "
+      },
+      "language_servers": [
+        "buf-lsp"
+      ],
+      "signature_help": true,
+      "format_on_save": {
+        "command": "buf",
+        "args": ["format", "-"],
+        "timeout": 10
+      },
+      "dependencies": [],
+      "roots": [
+        "buf.yaml",
+        "buf.gen.yaml",
+        "buf.work.yaml"
+      ],
+      "extra_queries": [
+        "queries/highlights.buf.scm"
+      ]
+    }
+  ],
+  "language_servers": [
+    {
+      "name": "buf-lsp",
+      "display_name": "Buf CLI",
+      "command": "buf",
+      "args": ["lsp"],
+      "env": {},
+      "languages": [
+        "Protocol Buffers (Buf)"
+      ],
+      "initialization_options": {
+        "hover": {
+          "linksInMarkdown": true
+        }
+      },
+      "settings": {
+        "completion": {
+          "enable": true
+        }
+      }
+    }
+  ]
+}
